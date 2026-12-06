@@ -39,7 +39,7 @@ cd WORKSPACE
 ```
 
 Initialize the manifest repository.
-This fork pulls `vendor/aospa` from [alexssandro56/android_vendor_aospa](https://github.com/alexssandro56/android_vendor_aospa) (branch `kernel-6.12`), which carries the POCO F7 (`onyx`) device, vendor and kernel repositories. That branch builds Yasvara's Linux 6.12 kernel; the `penguin` branch builds penguin-sm8735's 6.6 kernel instead (set the `vendor/aospa` revision in `.repo/manifests/aospa.xml` to switch):
+This fork pulls `vendor/aospa` from [alexssandro56/android_vendor_aospa](https://github.com/alexssandro56/android_vendor_aospa) (branch `penguin`), which carries the POCO F7 (`onyx`) device, vendor and kernel repositories on penguin-sm8735's Linux 6.6 kernel. The experimental `kernel-6.12` branch builds Yasvara's 6.12 kernel instead (set the `vendor/aospa` revision in `.repo/manifests/aospa.xml` to switch):
 
 > [!IMPORTANT]
 > Configure your real name and email address in Git before you initialize Repo if you plan to submit patches.
