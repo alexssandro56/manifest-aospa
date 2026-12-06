@@ -39,7 +39,7 @@ cd WORKSPACE
 ```
 
 Initialize the manifest repository.
-This fork pulls `vendor/aospa` from [alexssandro56/android_vendor_aospa](https://github.com/alexssandro56/android_vendor_aospa) (branch `ccr-oss-kernel`), which carries the POCO F7 (`onyx`) device, vendor and kernel repositories:
+This fork pulls `vendor/aospa` from [alexssandro56/android_vendor_aospa](https://github.com/alexssandro56/android_vendor_aospa) (branch `kernel-6.12`), which carries the POCO F7 (`onyx`) device, vendor and kernel repositories. That branch builds Yasvara's Linux 6.12 kernel; the `penguin` branch builds penguin-sm8735's 6.6 kernel instead (set the `vendor/aospa` revision in `.repo/manifests/aospa.xml` to switch):
 
 > [!IMPORTANT]
 > Configure your real name and email address in Git before you initialize Repo if you plan to submit patches.
@@ -93,6 +93,20 @@ For the POCO F7 (`onyx`), build a `userdebug` image:
 ./rom-build.sh onyx -t userdebug
 ```
 The first build syncs the `onyx` dependencies listed in `vendor/aospa/products/onyx/beans.xml`.
+
+Before the first build of `onyx`:
+
+- Generate and sync the device dependencies:
+  ```bash
+  python3 vendor/aospa/build/tools/barista.py aospa_onyx
+  repo sync --current-branch --no-tags -j16
+  ```
+- Fetch the MIUI camera APK, which is stored in Git LFS:
+  ```bash
+  git -C vendor/xiaomi/onyx-miuicamera lfs install --local
+  git -C vendor/xiaomi/onyx-miuicamera lfs pull aospa
+  ```
+- `source build/envsetup.sh` applies the patches in `device/xiaomi/onyx/patches/`. Check that every line reads `onyx: applied`.
 
 ## Submit patches
 
